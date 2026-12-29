@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Fixture Atom Feed</title>
+  <entry>
+    <id>fx-atom-1</id>
+    <title>Data Analyst</title>
+    <link rel="alternate" href="https://example.invalid/jobs/fx-atom-1" />
+    <updated>2026-12-22T00:00:00Z</updated>
+    <category term="analytics" />
+  </entry>
+</feed>

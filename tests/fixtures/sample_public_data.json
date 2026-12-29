@@ -1,0 +1,21 @@
+{
+  "response": {
+    "header": { "resultCode": "00", "resultMsg": "NORMAL SERVICE." },
+    "body": {
+      "totalCount": 1,
+      "items": {
+        "item": {
+          "recrutPblntSn": "PD-100",
+          "recrutPbancTtl": "데이터 엔지니어 채용",
+          "instNm": "한국테스트기관",
+          "workRgnNmLst": "서울",
+          "ncsCdNmLst": "정보기술",
+          "hireTypeNmLst": "정규직",
+          "pbancBgngYmd": "20261201",
+          "pbancEndYmd": "20261231",
+          "srcUrl": "https://public.example.invalid/jobs/PD-100"
+        }
+      }
+    }
+  }
+}

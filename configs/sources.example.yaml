@@ -1,0 +1,37 @@
+# Example source configuration for `recruit-crawler run --config configs/sources.example.yaml`
+# All listed sources use official public APIs or feeds. No private scraping or login cookies.
+sources:
+  # Public Data Portal (data.go.kr) official recruitment OpenAPI (optional; skipped if key missing)
+  - name: public_data_recruitment
+    type: public_data_openapi
+    enabled: true
+    options:
+      base_url: "https://apis.data.go.kr/1051000/recruitment/list"
+      api_key_env: "PUBLIC_DATA_API_KEY"
+      num_of_rows: 20
+      max_pages: 2
+      result_type: "json"
+
+  # Official Greenhouse public job board API (read-only)
+  - name: greenhouse_example
+    type: greenhouse
+    enabled: false
+    options:
+      board_token: "example-company"
+      base_url: "https://boards-api.greenhouse.io"
+
+  # Official Lever public postings API (read-only)
+  - name: lever_example
+    type: lever
+    enabled: false
+    options:
+      company: "example-company"
+      base_url: "https://api.lever.co"
+
+  # Generic RSS 2.0 / Atom public job feed
+  - name: rss_example
+    type: rss
+    enabled: false
+    options:
+      feed_url: "https://example.com/jobs/feed.xml"
+      default_company: "Example Org"

@@ -1,0 +1,12 @@
+{
+  "jobs": [
+    {
+      "id": 42,
+      "title": "Staff Infrastructure Engineer",
+      "absolute_url": "https://boards.example.invalid/jobs/42",
+      "location": { "name": "Seoul" },
+      "departments": [{ "name": "Infra" }],
+      "updated_at": "2026-12-15T12:00:00Z"
+    }
+  ]
+}
