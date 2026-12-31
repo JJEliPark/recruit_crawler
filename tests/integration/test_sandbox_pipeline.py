@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from contextlib import closing
 import json
 import os
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 from recruit_crawler.connectors.greenhouse import GreenhousePublicConnector

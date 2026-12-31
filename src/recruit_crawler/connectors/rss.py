@@ -92,7 +92,11 @@ class RssJobConnector(SourceConnector):
             title = _child_text(entry, "title")
             link = _child_link(entry)
             guid = _child_text(entry, "guid") or _child_text(entry, "id")
-            published = _child_text(entry, "pubDate") or _child_text(entry, "published") or _child_text(entry, "updated")
+            published = (
+                _child_text(entry, "pubDate")
+                or _child_text(entry, "published")
+                or _child_text(entry, "updated")
+            )
             company = _child_text(entry, "author") or self.default_company
             categories = _child_categories(entry)
 

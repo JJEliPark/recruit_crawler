@@ -13,7 +13,12 @@ from recruit_crawler.core.models import ChangeStatus, DeadLetterRecord, JobPosti
 class ConsoleReportSink(Sink):
     """Prints a compact per-source metrics summary table to the terminal."""
 
-    def __init__(self, *, title: str = "Recruit Crawler Run Report", console: Console | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        title: str = "Recruit Crawler Run Report",
+        console: Console | None = None,
+    ) -> None:
         self.title = title
         if console is not None:
             self.console = console

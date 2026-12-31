@@ -10,7 +10,10 @@ def normalize_employment_type(value: str | None) -> EmploymentType:
     if not value:
         return EmploymentType.UNKNOWN
     text = value.strip().lower()
-    if any(token in text for token in ("정규직", "full-time", "full time", "full_time", "permanent")):
+    if any(
+        token in text
+        for token in ("정규직", "full-time", "full time", "full_time", "permanent")
+    ):
         return EmploymentType.FULL_TIME
     if any(token in text for token in ("인턴", "intern", "체험형")):
         return EmploymentType.INTERN

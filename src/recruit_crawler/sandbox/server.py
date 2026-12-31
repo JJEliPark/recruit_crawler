@@ -366,13 +366,19 @@ class SandboxJobBoardServer:
                             "application/json; charset=utf-8",
                         )
                         return
-                    payload = json.dumps(_public_data_payload(base), ensure_ascii=False).encode("utf-8")
+                    payload = json.dumps(
+                        _public_data_payload(base),
+                        ensure_ascii=False,
+                    ).encode("utf-8")
                     self._send_bytes(200, payload, "application/json; charset=utf-8", use_etag=True)
                     return
 
                 if path.startswith("/api/greenhouse/v1/boards/") and path.endswith("/jobs"):
                     outer._inc("greenhouse_hits")
-                    payload = json.dumps(_greenhouse_payload(base), ensure_ascii=False).encode("utf-8")
+                    payload = json.dumps(
+                        _greenhouse_payload(base),
+                        ensure_ascii=False,
+                    ).encode("utf-8")
                     self._send_bytes(200, payload, "application/json; charset=utf-8", use_etag=True)
                     return
 

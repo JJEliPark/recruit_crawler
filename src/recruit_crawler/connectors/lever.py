@@ -83,7 +83,11 @@ class LeverPublicConnector(SourceConnector):
         posted_at: str | None = None
         created_at = job.get("createdAt")
         if isinstance(created_at, (int, float)):
-            posted_at = datetime.fromtimestamp(created_at / 1000.0, tz=timezone.utc).date().isoformat()
+            posted_at = (
+                datetime.fromtimestamp(created_at / 1000.0, tz=timezone.utc)
+                .date()
+                .isoformat()
+            )
         elif isinstance(created_at, str) and created_at.strip():
             posted_at = created_at.strip()
 

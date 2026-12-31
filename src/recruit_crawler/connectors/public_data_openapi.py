@@ -20,7 +20,11 @@ def _extract_items_and_total(payload: dict[str, Any]) -> tuple[list[dict[str, An
     if isinstance(payload.get("result"), list):
         items = [item for item in payload["result"] if isinstance(item, dict)]
         total_raw = payload.get("totalCount")
-        total = int(total_raw) if isinstance(total_raw, (int, str)) and str(total_raw).isdigit() else None
+        total = (
+            int(total_raw)
+            if isinstance(total_raw, (int, str)) and str(total_raw).isdigit()
+            else None
+        )
         return items, total
 
     response = payload.get("response")
@@ -28,7 +32,11 @@ def _extract_items_and_total(payload: dict[str, Any]) -> tuple[list[dict[str, An
         body = response.get("body")
         if isinstance(body, dict):
             total_raw = body.get("totalCount")
-            total = int(total_raw) if isinstance(total_raw, (int, str)) and str(total_raw).isdigit() else None
+            total = (
+                int(total_raw)
+                if isinstance(total_raw, (int, str)) and str(total_raw).isdigit()
+                else None
+            )
             raw_items = body.get("items")
             if isinstance(raw_items, list):
                 return [i for i in raw_items if isinstance(i, dict)], total
@@ -71,7 +79,8 @@ class PublicDataOpenApiConnector(SourceConnector):
         key = os.environ.get(self.api_key_env, "").strip()
         if not key:
             raise ConnectorConfigError(
-                f"Missing API key environment variable '{self.api_key_env}' for source '{self.name}'"
+                f"Missing API key environment variable '{self.api_key_env}' "
+                f"for source '{self.name}'"
             )
         return key
 
