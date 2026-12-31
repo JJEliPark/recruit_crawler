@@ -52,7 +52,10 @@ class SqliteStateStore:
         """
         now_iso = utc_now().isoformat()
         existing_rows = self._conn.execute(
-            "SELECT dedup_key, content_hash, status, payload_json FROM posting_state WHERE source = ?",
+            (
+                "SELECT dedup_key, content_hash, status, payload_json "
+                "FROM posting_state WHERE source = ?"
+            ),
             (source,),
         ).fetchall()
         existing = {row["dedup_key"]: row for row in existing_rows}
@@ -73,8 +76,10 @@ class SqliteStateStore:
                 status = ChangeStatus.NEW
                 self._conn.execute(
                     """
-                    INSERT INTO posting_state
-                        (dedup_key, source, content_hash, status, payload_json, first_seen_at, last_seen_at)
+                    INSERT INTO posting_state (
+                        dedup_key, source, content_hash, status,
+                        payload_json, first_seen_at, last_seen_at
+                    )
                     VALUES (?, ?, ?, ?, ?, ?, ?)
                     """,
                     (key, source, c_hash, status.value, payload_json, now_iso, now_iso),

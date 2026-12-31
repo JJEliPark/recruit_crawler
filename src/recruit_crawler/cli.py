@@ -141,7 +141,9 @@ def sandbox_demo(output_dir: str, log_format: str) -> None:
                             client=client,
                             state_store=state_store,
                             sinks=[
-                                ConsoleReportSink(title="Sandbox Demo - Pass 2 (ETag 304 + Idempotent)"),
+                                ConsoleReportSink(
+                                    title="Sandbox Demo - Pass 2 (ETag 304 + Idempotent)"
+                                ),
                                 JsonlSink(out_path),
                                 SqliteSink(state_db),
                             ],
@@ -166,7 +168,12 @@ def sandbox_demo(output_dir: str, log_format: str) -> None:
 
 
 @main.command("run")
-@click.option("--config", "config_path", required=True, type=click.Path(exists=True, dir_okay=False))
+@click.option(
+    "--config",
+    "config_path",
+    required=True,
+    type=click.Path(exists=True, dir_okay=False),
+)
 @click.option("--output-dir", default="output", show_default=True)
 @click.option(
     "--log-format",
@@ -176,7 +183,10 @@ def sandbox_demo(output_dir: str, log_format: str) -> None:
 )
 def run_cmd(config_path: str, output_dir: str, log_format: str) -> None:
     """Run enabled connectors defined in a YAML source configuration file."""
-    settings = CrawlerSettings(output_dir=Path(output_dir), state_db_path=Path(output_dir) / "state.db")
+    settings = CrawlerSettings(
+        output_dir=Path(output_dir),
+        state_db_path=Path(output_dir) / "state.db",
+    )
     configure_logging(settings.log_level, log_format=log_format)
 
     sources_cfg = load_sources_config(config_path)
@@ -212,7 +222,12 @@ def run_cmd(config_path: str, output_dir: str, log_format: str) -> None:
 
 
 @main.command("validate-config")
-@click.option("--config", "config_path", required=True, type=click.Path(exists=True, dir_okay=False))
+@click.option(
+    "--config",
+    "config_path",
+    required=True,
+    type=click.Path(exists=True, dir_okay=False),
+)
 def validate_config_cmd(config_path: str) -> None:
     """Validate a YAML source configuration and check optional API key env vars."""
     sources_cfg = load_sources_config(config_path)

@@ -5,8 +5,8 @@ from __future__ import annotations
 import asyncio
 import logging
 import random
+from collections.abc import Mapping
 from email.utils import parsedate_to_datetime
-from typing import Mapping
 from urllib.parse import urlsplit
 
 import httpx
@@ -174,7 +174,12 @@ class PoliteHttpClient:
                     if metrics is not None:
                         metrics.retries += 1
                     delay = self._backoff_delay(attempt)
-                    logger.warning("Transport error for %s (%s); retrying in %.2fs", url, exc, delay)
+                    logger.warning(
+                        "Transport error for %s (%s); retrying in %.2fs",
+                        url,
+                        exc,
+                        delay,
+                    )
                     await asyncio.sleep(delay)
                     continue
                 raise
@@ -218,7 +223,12 @@ class PoliteHttpClient:
                     if metrics is not None:
                         metrics.retries += 1
                     delay = self._backoff_delay(attempt)
-                    logger.warning("HTTP %s for %s; retrying in %.2fs", response.status_code, url, delay)
+                    logger.warning(
+                        "HTTP %s for %s; retrying in %.2fs",
+                        response.status_code,
+                        url,
+                        delay,
+                    )
                     await asyncio.sleep(delay)
                     continue
                 raise last_error

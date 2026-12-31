@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Awaitable, Callable
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 
@@ -98,7 +98,12 @@ class RobotsTxtGuard:
         try:
             status_code, body = await fetcher(robots_url)
         except Exception as exc:  # noqa: BLE001
-            logger.warning("robots.txt fetch failed for %s (%s); fail_closed=%s", origin, exc, self._fail_closed)
+            logger.warning(
+                "robots.txt fetch failed for %s (%s); fail_closed=%s",
+                origin,
+                exc,
+                self._fail_closed,
+            )
             return _CachedPolicy(parser=None, allow_all=not self._fail_closed, crawl_delay=None)
 
         if 200 <= status_code < 300:

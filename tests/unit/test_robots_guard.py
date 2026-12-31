@@ -21,7 +21,11 @@ class RobotsTxtGuardTests(unittest.IsolatedAsyncioTestCase):
 
         guard = RobotsTxtGuard()
         allowed_jobs, delay = await guard.check("https://example.test/jobs", "TestBot/1.0", fetcher)
-        allowed_admin, delay_admin = await guard.check("https://example.test/admin/secret", "TestBot/1.0", fetcher)
+        allowed_admin, delay_admin = await guard.check(
+            "https://example.test/admin/secret",
+            "TestBot/1.0",
+            fetcher,
+        )
 
         self.assertTrue(allowed_jobs)
         self.assertFalse(allowed_admin)
@@ -34,7 +38,11 @@ class RobotsTxtGuardTests(unittest.IsolatedAsyncioTestCase):
             return (404, "Not Found")
 
         guard = RobotsTxtGuard()
-        allowed, delay = await guard.check("https://missing-robots.test/jobs", "TestBot/1.0", fetcher)
+        allowed, delay = await guard.check(
+            "https://missing-robots.test/jobs",
+            "TestBot/1.0",
+            fetcher,
+        )
         self.assertTrue(allowed)
         self.assertIsNone(delay)
 

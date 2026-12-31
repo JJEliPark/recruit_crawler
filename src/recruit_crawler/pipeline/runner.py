@@ -6,7 +6,7 @@ import asyncio
 import logging
 import time
 import uuid
-from typing import Sequence
+from collections.abc import Sequence
 
 from recruit_crawler.core.exceptions import ConnectorConfigError
 from recruit_crawler.core.interfaces import Sink, SourceConnector
@@ -83,7 +83,11 @@ class CrawlerPipeline:
                 metrics.drift_detected = drift.detected
                 metrics.drift_message = drift.message
                 if drift.detected:
-                    logger.warning("Schema drift detected for %s: %s", connector.name, drift.message)
+                    logger.warning(
+                        "Schema drift detected for %s: %s",
+                        connector.name,
+                        drift.message,
+                    )
 
                 # Never mark existing postings CLOSED when drift or fetch errors occur.
                 allow_close = not drift.detected
